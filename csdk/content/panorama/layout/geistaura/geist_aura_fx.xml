@@ -1,0 +1,33 @@
+<root>
+	<styles>
+		<include src="s2r://panorama/styles/geistaura/geist_aura.vcss_c" />
+	</styles>
+	<Panel class="GAHostRoot" hittest="false" hittestchildren="false">
+		<Panel id="GAClip" hittest="false" hittestchildren="false">
+		<Panel id="GAAura" class="GAAura" hittest="false" hittestchildren="false">
+			<Panel class="GAFlash" />
+			<Panel class="GAPulseGlow" />
+			
+			<Panel class="GABody" />
+			<Panel class="GAFlameB" />
+			<Panel class="GAFlameA" />
+			<Panel class="GAFlameC" />
+			<Panel class="GAWisp w1" /><Panel class="GAWisp w2" /><Panel class="GAWisp w3" /><Panel class="GAWisp w4" /><Panel class="GAWisp w5" />
+			<Panel class="GAWisp w6" /><Panel class="GAWisp w7" /><Panel class="GAWisp w8" /><Panel class="GAWisp w9" /><Panel class="GAWisp w10" />
+			<Panel class="GASpark s1" /><Panel class="GASpark s2" /><Panel class="GASpark s3" /><Panel class="GASpark s4" /><Panel class="GASpark s5" /><Panel class="GASpark s6" />
+			<Panel class="GASpark s7" /><Panel class="GASpark s8" /><Panel class="GASpark s9" /><Panel class="GASpark s10" /><Panel class="GASpark s11" /><Panel class="GASpark s12" />
+			<Panel class="GAFlashRing" />
+		</Panel>
+		</Panel>
+		<Panel id="GAProbe" hittest="false" hittestchildren="false" style="visibility: collapse;">
+			<Label id="GAP_sub" text="{s:EntitySubclass}" />
+			<Label id="GAP_cls" text="{s:EntityClass}" />
+			<Label id="GAP_clsv" text="{s:EntityClassVerbose}" />
+			<Label id="GAP_hero" text="{s:hero_name}" />
+			<Label id="GAP_heroid" text="{s:hero}" />
+			<Label id="GAP_dist_s" text="{s:name_distance}" />
+			<Label id="GAP_dist_d" text="{d:name_distance}" />
+			<Label id="GAP_dist2" text="{s:distance}" />
+		</Panel>
+	</Panel>
+</root>

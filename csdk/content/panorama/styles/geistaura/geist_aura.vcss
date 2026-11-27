@@ -1,0 +1,276 @@
+/* Geist Ult Aura v2: texture-based animated aura drawn over Lady Geist while her ultimate is ready.
+   Reference frame: body height 300px. #GAAura is 202x405 (texture aspect 1:2); her head top sits
+   90px below the panel's top (flames rise above it). The script positions the panel and scales it
+   around that head line (transform-origin) to match her on-screen size. */
+
+.GAHostRoot
+{
+	width: 100%;
+	height: 100%;
+	horizontal-align: left;
+	vertical-align: top;
+	overflow: noclip;
+}
+
+#GAClip
+{
+	horizontal-align: left;
+	vertical-align: top;
+	width: 200px;
+	height: 200px;
+	overflow: noclip;
+	opacity-mask: url("s2r://panorama/images/geistaura/aura_mask_png.vtex");
+	z-index: -1;
+}
+
+#GAAura
+{
+	width: 202px;
+	height: 405px;
+	horizontal-align: center;
+	vertical-align: top;
+	overflow: noclip;
+	transform-origin: 50% 22.2%;
+	opacity: 0;
+	visibility: collapse;
+	transition-property: opacity;
+	transition-duration: 0.4s;
+	transition-timing-function: ease-out;
+	z-index: -1;
+}
+
+#GAAura.GAVisible { visibility: visible; }
+#GAAura.GAOn { opacity: 1; }
+
+.GABody, .GAFlameA, .GAFlameB, .GAWisp, .GASpark, .GARing, .GAFlash, .GAFlashRing
+{
+	horizontal-align: center;
+	vertical-align: top;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 100% 100%;
+	overflow: noclip;
+}
+
+/* ---------- glowing outline ---------- */
+
+.GABody
+{
+	width: 330px;
+	height: 405px;
+	background-image: url("s2r://panorama/images/geistaura/aura_body_png.vtex");
+	transform-origin: 50% 60%;
+	animation-name: GABreathe;
+	animation-duration: 1.8s;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: infinite;
+}
+
+@keyframes 'GABreathe'
+{
+	0%   { opacity: 0.70; transform: translateX( -5px ) scale3d( 0.98, 0.99, 1 ); }
+	50%  { opacity: 1.00; transform: translateX( 5px ) scale3d( 1.04, 1.03, 1 ); }
+	100% { opacity: 0.70; transform: translateX( -5px ) scale3d( 0.98, 0.99, 1 ); }
+}
+
+/* ---------- flickering flames (two layers out of phase) ---------- */
+
+.GAFlameA, .GAFlameB
+{
+	width: 330px;
+	height: 405px;
+	transform-origin: 50% 100%;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: infinite;
+}
+
+.GAFlameA
+{
+	background-image: url("s2r://panorama/images/geistaura/aura_flames_a_png.vtex");
+	animation-name: GAFlickerA;
+	animation-duration: 0.9s;
+}
+
+.GAFlameB
+{
+	background-image: url("s2r://panorama/images/geistaura/aura_flames_b_png.vtex");
+	animation-name: GAFlickerB;
+	animation-duration: 1.25s;
+}
+
+@keyframes 'GAFlickerA'
+{
+	0%   { opacity: 0.55; transform: translateY( 0px ) scale3d( 1.00, 1.00, 1 ); }
+	35%  { opacity: 1.00; transform: translateY( -7px ) scale3d( 1.03, 1.06, 1 ); }
+	70%  { opacity: 0.70; transform: translateY( -3px ) scale3d( 0.98, 1.03, 1 ); }
+	100% { opacity: 0.55; transform: translateY( 0px ) scale3d( 1.00, 1.00, 1 ); }
+}
+
+@keyframes 'GAFlickerB'
+{
+	0%   { opacity: 0.85; transform: translateY( -4px ) scale3d( 1.02, 1.04, 1 ); }
+	45%  { opacity: 0.40; transform: translateY( 0px ) scale3d( 0.97, 0.98, 1 ); }
+	100% { opacity: 0.85; transform: translateY( -4px ) scale3d( 1.02, 1.04, 1 ); }
+}
+
+/* ---------- soul wisps drifting up along her outline ---------- */
+
+.GAWisp
+{
+	width: 34px;
+	height: 68px;
+	y: 215px;
+	opacity: 0;
+	background-image: url("s2r://panorama/images/geistaura/aura_wisp_png.vtex");
+	animation-name: GAWispRise;
+	animation-timing-function: ease-out;
+	animation-iteration-count: infinite;
+}
+
+@keyframes 'GAWispRise'
+{
+	0%   { opacity: 0;    transform: translateY( 0px ) translateX( 0px ) scale3d( 0.6, 0.6, 1 ); }
+	15%  { opacity: 0.9; }
+	50%  { transform: translateY( -120px ) translateX( 6px ) scale3d( 0.95, 1.05, 1 ); }
+	80%  { opacity: 0.45; }
+	100% { opacity: 0;    transform: translateY( -235px ) translateX( -5px ) scale3d( 1.2, 1.35, 1 ); }
+}
+
+.GAWisp.w1  { x: -105px; animation-duration: 2.2s; animation-delay: 0.00s; }
+.GAWisp.w2  { x: 96px;  animation-duration: 1.9s; animation-delay: 0.35s; }
+.GAWisp.w3  { x: -74px; animation-duration: 2.5s; animation-delay: 0.70s; }
+.GAWisp.w4  { x: 112px;  animation-duration: 2.1s; animation-delay: 1.05s; }
+.GAWisp.w5  { x: -121px; animation-duration: 1.8s; animation-delay: 1.40s; }
+.GAWisp.w6  { x: 78px;  animation-duration: 2.4s; animation-delay: 1.75s; }
+.GAWisp.w7  { x: -90px; animation-duration: 2.0s; animation-delay: 0.20s; }
+.GAWisp.w8  { x: 124px;  animation-duration: 2.3s; animation-delay: 0.90s; }
+.GAWisp.w9  { x: -130px; animation-duration: 2.6s; animation-delay: 1.25s; }
+.GAWisp.w10 { x: 62px;  animation-duration: 2.0s; animation-delay: 1.60s; }
+
+/* ---------- twinkling sparks ---------- */
+
+.GASpark
+{
+	width: 16px;
+	height: 16px;
+	opacity: 0;
+	background-image: url("s2r://panorama/images/geistaura/aura_spark_png.vtex");
+	animation-name: GATwinkle;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: infinite;
+}
+
+@keyframes 'GATwinkle'
+{
+	0%   { opacity: 0;   transform: translateY( 0px ) scale3d( 0.4, 0.4, 1 ); }
+	30%  { opacity: 1;   transform: translateY( -14px ) scale3d( 1.2, 1.2, 1 ); }
+	60%  { opacity: 0.5; transform: translateY( -26px ) scale3d( 0.8, 0.8, 1 ); }
+	100% { opacity: 0;   transform: translateY( -44px ) scale3d( 0.3, 0.3, 1 ); }
+}
+
+.GASpark.s1  { x: -104px; y: 110px; animation-duration: 1.3s; animation-delay: 0.0s; }
+.GASpark.s2  { x: 98px;  y: 150px; animation-duration: 1.1s; animation-delay: 0.4s; }
+.GASpark.s3  { x: -84px; y: 200px; animation-duration: 1.5s; animation-delay: 0.8s; }
+.GASpark.s4  { x: 115px;  y: 185px; animation-duration: 1.2s; animation-delay: 0.2s; }
+.GASpark.s5  { x: -120px; y: 215px; animation-duration: 1.4s; animation-delay: 0.6s; }
+.GASpark.s6  { x: 42px;  y: 70px;  animation-duration: 1.0s; animation-delay: 1.0s; }
+.GASpark.s7  { x: -39px; y: 60px;  animation-duration: 1.6s; animation-delay: 0.3s; }
+.GASpark.s8  { x: 84px;  y: 205px; animation-duration: 1.2s; animation-delay: 1.2s; }
+.GASpark.s9  { x: -56px; y: 165px; animation-duration: 1.4s; animation-delay: 0.7s; }
+.GASpark.s10 { x: 123px;  y: 130px; animation-duration: 1.1s; animation-delay: 0.9s; }
+.GASpark.s11 { x: -123px; y: 95px; animation-duration: 1.3s; animation-delay: 1.4s; }
+.GASpark.s12 { x: 14px;  y: 30px;  animation-duration: 1.5s; animation-delay: 0.5s; }
+
+/* ---------- rings pulsing out from her feet ---------- */
+
+.GARing
+{
+	width: 220px;
+	height: 55px;
+	y: 362px;
+	opacity: 0;
+	background-image: url("s2r://panorama/images/geistaura/aura_ring_png.vtex");
+	animation-name: GARingPulse;
+	animation-duration: 1.8s;
+	animation-timing-function: ease-out;
+	animation-iteration-count: infinite;
+}
+
+.GARing.r2 { animation-delay: 0.9s; }
+
+@keyframes 'GARingPulse'
+{
+	0%   { opacity: 0.95; pre-transform-scale2d: 0.35; }
+	100% { opacity: 0;    pre-transform-scale2d: 1.25; }
+}
+
+/* ---------- burst when the ultimate becomes ready ---------- */
+
+.GAFlash
+{
+	width: 380px;
+	height: 380px;
+	y: 40px;
+	opacity: 0;
+	background-image: url("s2r://panorama/images/geistaura/aura_glow_png.vtex");
+}
+
+.GAFlashRing
+{
+	width: 300px;
+	height: 75px;
+	y: 150px;
+	opacity: 0;
+	background-image: url("s2r://panorama/images/geistaura/aura_ring_png.vtex");
+}
+
+#GAAura.GAFlashGo .GAFlash
+{
+	animation-name: GABurst;
+	animation-duration: 0.8s;
+	animation-timing-function: ease-out;
+	animation-iteration-count: 1;
+}
+
+#GAAura.GAFlashGo .GAFlashRing
+{
+	animation-name: GARingBurst;
+	animation-duration: 0.9s;
+	animation-timing-function: ease-out;
+	animation-iteration-count: 1;
+}
+
+@keyframes 'GABurst'
+{
+	0%   { opacity: 0;    pre-transform-scale2d: 0.3; }
+	20%  { opacity: 0.95; pre-transform-scale2d: 0.9; }
+	100% { opacity: 0;    pre-transform-scale2d: 1.6; }
+}
+
+@keyframes 'GARingBurst'
+{
+	0%   { opacity: 1; pre-transform-scale2d: 0.2; }
+	100% { opacity: 0; pre-transform-scale2d: 1.8; }
+}
+
+/* ---------- extra layers, only switched on by the Intense version ---------- */
+
+.GAPulseGlow, .GAFlameC
+{
+	visibility: collapse;
+}
+
+/* ---------- debug label ---------- */
+
+.GADebug
+{
+	horizontal-align: center;
+	vertical-align: top;
+	y: -60px;
+	font-size: 13px;
+	color: #7dff9e;
+	background-color: #000000c0;
+	padding: 2px 4px;
+	width: 420px;
+	text-align: center;
+}
